@@ -143,7 +143,7 @@ td button{padding:3px 10px;font-size:.76rem;margin:0 3px 3px 0;border-radius:999
       <div class="tools">
         <select id="fs" aria-label="Sumber"><option value="">Semua sumber</option><option>Notulensi</option><option>Disposisi</option><option>Belum ditentukan</option></select>
         <select id="ft" aria-label="Status"><option value="open">Belum selesai</option><option value="run">Berjalan</option><option value="late">Lewat tenggat</option><option value="done">Selesai</option><option value="">Semua status</option></select>
-        <select id="so" aria-label="Urutan"><option value="asc">Tenggat terbaru ke terlama</option><option value="desc">Tenggat terlama ke terbaru</option></select>
+        <select id="so" aria-label="Urutan"><option value="asc">Tenggat terdekat ke terlama</option><option value="desc">Tenggat terlama ke terdekat</option></select>
         <button class="btn" id="add2">Tambah task</button><button id="csv">Salin CSV</button>
       </div>
       <div id="impbox"><h2>Tempel beberapa task sekaligus</h2><p class="ref">Salin baris tabel dari Word atau Excel dengan kolom berurutan: Tindak Lanjut, Tenggat Waktu, PIC (nomor di depan boleh ikut). Tenggat bisa berbentuk 2 Desember 2026, Desember 2026, atau Minggu berjalan.</p><textarea id="impta" rows="6" style="width:100%"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><label class="ref">Sumber semua baris <select id="impsrc"><option>Notulensi</option><option>Disposisi</option><option>Belum ditentukan</option></select></label><button class="btn" id="impgo">Impor task</button><span id="impmsg" class="ref"></span></div></div>
