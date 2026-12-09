@@ -204,6 +204,21 @@ button,input,select,textarea{background:var(--field)}
 @media print{.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0}.ambient,#intro{display:none!important}.shell{border:0;background:#fff}}
 tbody tr:hover td{background:var(--rowh)}
 .card h2{letter-spacing:.005em}
+@media (max-width:700px){
+ .shell{padding:10px}
+ .foot{margin:0 -10px -10px}
+ .side{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:0;padding:6px 8px;margin-bottom:12px;border-radius:22px;overflow:visible;font-size:0}
+ .logo{display:contents;font-size:0}
+ .side .lg{order:0;margin:0 6px 0 4px;width:24px!important;height:31px!important}
+ .side a{order:1;flex:none;gap:0;padding:9px 10px;font-size:0;border:0!important;border-radius:999px;color:var(--muted);transition:background .25s,padding .25s}
+ .side a svg{display:block}
+ .side a.on{font-size:.8rem;font-weight:700;color:var(--g2);background:var(--ok-bg);padding:9px 13px}
+ .side a.on svg{margin-right:6px}
+ .tg{order:5;margin-left:auto;width:32px;height:32px}
+ .topbar{gap:8px}
+ .chip{padding:7px 12px;font-size:.74rem}
+ #sync{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -406,6 +421,9 @@ function inkSwitch(t){
    if(p<1)requestAnimationFrame(frame)})(performance.now())});
  vt.finished.then(function(){root.style.removeProperty("--clip")},function(){root.style.removeProperty("--clip")});
 }
+(function(){var ids=["top","analitik","tim","tabel"],links={},tk=false;document.querySelectorAll("[data-nav]").forEach(function(a){links[a.dataset.nav]=a});
+ function spy(){tk=false;var cur="top";ids.forEach(function(id){var el=$(id);if(el&&el.getBoundingClientRect().top<=160)cur=id});Object.keys(links).forEach(function(k){links[k].classList.toggle("on",k===cur)})}
+ addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(spy)}},{passive:true})})();
 $("today").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 render();
 setInterval(tick,1000);
